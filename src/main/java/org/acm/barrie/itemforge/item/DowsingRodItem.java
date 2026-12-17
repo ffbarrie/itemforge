@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -50,7 +49,7 @@ public class DowsingRodItem extends Item {
 			player.sendOverlayMessage(Component.translatable("item.itemforge.dowsing_rod.found",
 					ore.getBlock().getName(), distance, direction(origin, nearest)));
 			// Distance 1 -> pitch 2.0 (high), distance RADIUS+ -> pitch 0.6 (low).
-			float closeness = 1.0F - Mth.clamp((distance - 1) / (float) RADIUS, 0.0F, 1.0F);
+			float closeness = 1.0F - Math.clamp((distance - 1) / (float) RADIUS, 0.0F, 1.0F);
 			playChime(level, player, 0.6F + 1.4F * closeness);
 		}
 
