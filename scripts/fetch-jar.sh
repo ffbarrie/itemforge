@@ -10,7 +10,7 @@ set -euo pipefail
 
 # ---- edit these two lines ----
 REPO="ffbarrie/itemforge"
-INSTANCE="26.4"   # Prism instance name, as shown in Prism
+INSTANCE="26.4(1)"   # Prism instance FOLDER name (see error output if wrong)
 # ------------------------------
 
 INSTANCES="$HOME/Library/Application Support/PrismLauncher/instances"
