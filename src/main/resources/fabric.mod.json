@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "itemforge",
+	"version": "${version}",
+	"name": "ItemForge",
+	"description": "A forge of useful items.",
+	"authors": [
+		"Barrie"
+	],
+	"contact": {},
+	"license": "CC0-1.0",
+	"icon": "assets/itemforge/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"org.acm.barrie.itemforge.ItemForge"
+		],
+		"client": [
+			"org.acm.barrie.itemforge.client.ItemForgeClient"
+		]
+	},
+	"mixins": [
+		"itemforge.mixins.json",
+		{
+			"config": "itemforge.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
