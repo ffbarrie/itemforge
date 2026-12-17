@@ -13,9 +13,22 @@ REPO="ffbarrie/itemforge"
 INSTANCE="26.4"   # Prism instance name, as shown in Prism
 # ------------------------------
 
-PRISM="$HOME/Library/Application Support/PrismLauncher/instances/$INSTANCE"
+INSTANCES="$HOME/Library/Application Support/PrismLauncher/instances"
+PRISM="$INSTANCES/$INSTANCE"
+if [[ ! -f "$PRISM/instance.cfg" ]]; then
+  echo "No Prism instance folder named '$INSTANCE'. Instance folders found:" >&2
+  for d in "$INSTANCES"/*/; do [[ -f "$d/instance.cfg" ]] && echo "  $(basename "$d")" >&2; done
+  echo "Set INSTANCE= at the top of this script to one of those." >&2
+  exit 1
+fi
 if [[ -d "$PRISM/minecraft" ]]; then MODS="$PRISM/minecraft/mods"; else MODS="$PRISM/.minecraft/mods"; fi
 mkdir -p "$MODS"
+if ! grep -q "net.fabricmc.fabric-loader" "$PRISM/mmc-pack.json" 2>/dev/null; then
+  echo "Warning: instance '$INSTANCE' has no Fabric Loader. In Prism: Edit > Version > Install Loader > Fabric." >&2
+fi
+if ! ls "$MODS"/fabric-api-*.jar >/dev/null 2>&1; then
+  echo "Warning: Fabric API not found in $MODS. In Prism: Edit > Mods > Download mods > Fabric API." >&2
+fi
 
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
