@@ -42,13 +42,13 @@ public class DowsingRodItem extends Item {
 		BlockPos nearest = findNearestOre(level, origin);
 
 		if (nearest == null) {
-			player.displayClientMessage(Component.translatable("item.itemforge.dowsing_rod.nothing"), true);
+			player.sendOverlayMessage(Component.translatable("item.itemforge.dowsing_rod.nothing"));
 			playChime(level, player, 0.5F);
 		} else {
 			BlockState ore = level.getBlockState(nearest);
 			int distance = (int) Math.round(Math.sqrt(nearest.distSqr(origin)));
-			player.displayClientMessage(Component.translatable("item.itemforge.dowsing_rod.found",
-					ore.getBlock().getName(), distance, direction(origin, nearest)), true);
+			player.sendOverlayMessage(Component.translatable("item.itemforge.dowsing_rod.found",
+					ore.getBlock().getName(), distance, direction(origin, nearest)));
 			// Distance 1 -> pitch 2.0 (high), distance RADIUS+ -> pitch 0.6 (low).
 			float closeness = 1.0F - Mth.clamp((distance - 1) / (float) RADIUS, 0.0F, 1.0F);
 			playChime(level, player, 0.6F + 1.4F * closeness);
