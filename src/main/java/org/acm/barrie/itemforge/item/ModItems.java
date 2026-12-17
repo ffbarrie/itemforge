@@ -28,6 +28,9 @@ public final class ModItems {
 	/** Placeholder item so the pipeline (registry, tab, model, texture, lang) is proven end to end. */
 	public static final Item FORGE_HAMMER = register("forge_hammer", Item::new, new Item.Properties().stacksTo(1));
 
+	/** Right-click to find the nearest ore. 64 uses before it breaks. */
+	public static final Item DOWSING_ROD = register("dowsing_rod", DowsingRodItem::new, new Item.Properties().durability(64));
+
 	/**
 	 * Registers an item. The ResourceKey must be set on the properties before the item is constructed
 	 * (Minecraft derives the translation key and default model from it).

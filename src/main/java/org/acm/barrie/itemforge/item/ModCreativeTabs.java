@@ -26,7 +26,7 @@ public final class ModCreativeTabs {
 				.icon(() -> new ItemStack(ModItems.FORGE_HAMMER))
 				.displayItems((context, output) -> {
 					output.accept(ModItems.FORGE_HAMMER);
-					// output.accept(ModItems.DOWSING_ROD);  <- add new items here
+					output.accept(ModItems.DOWSING_ROD);
 				})
 				.build());
 	}

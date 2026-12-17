@@ -1,4 +1,19 @@
 {
 	"itemGroup.itemforge": "ItemForge",
-	"item.itemforge.forge_hammer": "Forge Hammer"
+	"item.itemforge.forge_hammer": "Forge Hammer",
+	"item.itemforge.dowsing_rod": "Dowsing Rod",
+	"item.itemforge.dowsing_rod.found": "%s: ~%s blocks, %s",
+	"item.itemforge.dowsing_rod.nothing": "The rod is still... no ore nearby",
+	"item.itemforge.dowsing_rod.dir.combined": "%s, %s",
+	"item.itemforge.dowsing_rod.dir.below": "below",
+	"item.itemforge.dowsing_rod.dir.above": "above",
+	"item.itemforge.dowsing_rod.dir.level": "level with you",
+	"item.itemforge.dowsing_rod.dir.north": "north",
+	"item.itemforge.dowsing_rod.dir.south": "south",
+	"item.itemforge.dowsing_rod.dir.east": "east",
+	"item.itemforge.dowsing_rod.dir.west": "west",
+	"item.itemforge.dowsing_rod.dir.north_east": "north-east",
+	"item.itemforge.dowsing_rod.dir.north_west": "north-west",
+	"item.itemforge.dowsing_rod.dir.south_east": "south-east",
+	"item.itemforge.dowsing_rod.dir.south_west": "south-west"
 }
